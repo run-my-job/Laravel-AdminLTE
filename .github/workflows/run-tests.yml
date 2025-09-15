@@ -4,7 +4,7 @@ on: [push, pull_request]
 
 jobs:
   tests:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     strategy:
       fail-fast: true
@@ -35,7 +35,7 @@ jobs:
           - laravel: 9.*
             php: 7.4
           - laravel: 9.*
-            php: 8.4          
+            php: 8.4
           - laravel: 10.*
             php: 7.3
           - laravel: 10.*
@@ -77,7 +77,8 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.composer/cache/files
-          key: dependencies-laravel-${{ matrix.laravel }}-php-${{ matrix.php }}-composer-${{ hashFiles('composer.json') }}
+          key: dependencies-laravel-${{ matrix.laravel }}-php-${{ matrix.php 
+            }}-composer-${{ hashFiles('composer.json') }}
 
       # Setup PHP and extensions.
       - name: Setup PHP
@@ -99,7 +100,8 @@ jobs:
 
       # Upload code coverage to Scrutinizer CI, only for specific version.
       - name: Upload coverage to scrutinizer-ci
-        if: matrix.php == '8.2' && matrix.laravel == '10.*' && matrix.stability == 'prefer-stable'
+        if: matrix.php == '8.2' && matrix.laravel == '10.*' && matrix.stability 
+          == 'prefer-stable'
         run: |
           composer require scrutinizer/ocular
           cp phpunit.xml.dist phpunit.xml
